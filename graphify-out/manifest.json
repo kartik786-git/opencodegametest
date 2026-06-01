@@ -1,0 +1,62 @@
+{
+  "D:\\Project\\opencodegametest\\.opencode\\opencode.json": {
+    "mtime": 1780289633.9736125,
+    "ast_hash": "1efe24ecf938911d4f23e4b1c6ec91f7",
+    "semantic_hash": "1efe24ecf938911d4f23e4b1c6ec91f7"
+  },
+  "D:\\Project\\opencodegametest\\.opencode\\package.json": {
+    "mtime": 1780289652.5515852,
+    "ast_hash": "9da2b87294a22da9e79bad08ba9aa53e",
+    "semantic_hash": "9da2b87294a22da9e79bad08ba9aa53e"
+  },
+  "D:\\Project\\opencodegametest\\.opencode\\plugins\\graphify.js": {
+    "mtime": 1780289594.7562196,
+    "ast_hash": "32b67963417a30cb80544e0b2a56a98d",
+    "semantic_hash": "32b67963417a30cb80544e0b2a56a98d"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\audio.js": {
+    "mtime": 1779856393.4723186,
+    "ast_hash": "d92da4d0d19e06efec714e9ef40b6208",
+    "semantic_hash": "d92da4d0d19e06efec714e9ef40b6208"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\effects.js": {
+    "mtime": 1779856651.113024,
+    "ast_hash": "e2572c4a42b03ceca9f1e9217548b1b9",
+    "semantic_hash": "e2572c4a42b03ceca9f1e9217548b1b9"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\enemies.js": {
+    "mtime": 1779856617.0242565,
+    "ast_hash": "226f30a01d58534dafe6c0fc6f60d691",
+    "semantic_hash": "226f30a01d58534dafe6c0fc6f60d691"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\environment.js": {
+    "mtime": 1779856656.0013905,
+    "ast_hash": "8a1162b08dc92f0cfb568d7d250ecf6f",
+    "semantic_hash": "8a1162b08dc92f0cfb568d7d250ecf6f"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\main.js": {
+    "mtime": 1779856608.357682,
+    "ast_hash": "811bc781ff193fe292b83386a6d6c18f",
+    "semantic_hash": "811bc781ff193fe292b83386a6d6c18f"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\utils.js": {
+    "mtime": 1779856646.3212314,
+    "ast_hash": "e587a8cda9321cf6891bb66f962c2fa8",
+    "semantic_hash": "e587a8cda9321cf6891bb66f962c2fa8"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\js\\weapons.js": {
+    "mtime": 1779856660.6529377,
+    "ast_hash": "55681f3177e79a7e6982af1d75ca5544",
+    "semantic_hash": "55681f3177e79a7e6982af1d75ca5544"
+  },
+  "D:\\Project\\opencodegametest\\AGENTS.md": {
+    "mtime": 1780289383.2858498,
+    "ast_hash": "752aa83aa64361ac32860f882dcff932",
+    "semantic_hash": "752aa83aa64361ac32860f882dcff932"
+  },
+  "D:\\Project\\opencodegametest\\wartrain\\index.html": {
+    "mtime": 1779856344.862207,
+    "ast_hash": "d103ed7fb53c92bb7bc8ecdb8be3e78e",
+    "semantic_hash": "d103ed7fb53c92bb7bc8ecdb8be3e78e"
+  }
+}

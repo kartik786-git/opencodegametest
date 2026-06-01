@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>War Train — Roblox Hero Defender</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="hud">
+  <div id="hud-top">
+    <div id="wave-info">WAVE <span id="wave-num">0</span></div>
+    <div id="score-display">SCORE: <span id="score-val">0</span></div>
+    <div id="enemy-count">ENEMIES: <span id="enemy-val">0</span></div>
+  </div>
+  <div id="hud-bottom">
+    <div id="health-container">
+      <div id="health-bar"><div id="health-fill"></div></div>
+      <span id="health-text">100</span>
+    </div>
+    <div id="weapon-display">
+      <div id="weapon-name">AK-47</div>
+      <div id="ammo-display"><span id="ammo-val">30</span> / <span id="ammo-reserve">120</span></div>
+    </div>
+    <div id="knife-display">
+      <span class="knife-icon">🗡️</span> <span id="knife-count">5</span>
+    </div>
+  </div>
+  <div id="crosshair">+</div>
+  <div id="wave-announce"></div>
+  <div id="controls-hint">WASD: Move | Mouse: Look | LMB: Shoot | E: Sword | Q: Throw Knife | Shift+Space: Dodge</div>
+</div>
+
+<div id="game-over-overlay" class="hidden">
+  <div id="game-over-box">
+    <h1>GAME OVER</h1>
+    <p>Waves Survived: <span id="final-wave">0</span></p>
+    <p>Final Score: <span id="final-score">0</span></p>
+    <button id="restart-btn">PLAY AGAIN</button>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

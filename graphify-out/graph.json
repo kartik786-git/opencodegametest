@@ -1,0 +1,4332 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "combat_hit_flow",
+        "label": "Combat Hit Detection and Feedback Flow",
+        "nodes": [
+          "Game",
+          "WeaponSystem",
+          "Environment",
+          "Enemy",
+          "EffectsSystem",
+          "AudioSystem"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "wartrain/js/main.js"
+      },
+      {
+        "id": "enemy_lifecycle_feedback",
+        "label": "Enemy Lifecycle Cross-System Feedback",
+        "nodes": [
+          "EnemyManager",
+          "Enemy",
+          "EffectsSystem",
+          "AudioSystem"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "wartrain/js/enemies.js"
+      },
+      {
+        "id": "game_system_init_flow",
+        "label": "Game System Initialization Dependency Chain",
+        "nodes": [
+          "Game",
+          "AudioSystem",
+          "EffectsSystem",
+          "Environment",
+          "WeaponSystem",
+          "EnemyManager"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "wartrain/js/main.js"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "opencode.json",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L1",
+      "id": "opencode_opencode",
+      "community": 9,
+      "norm_label": "opencode.json"
+    },
+    {
+      "label": "$schema",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L2",
+      "id": "opencode_opencode_schema",
+      "community": 9,
+      "norm_label": "$schema"
+    },
+    {
+      "label": "plugin",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L3",
+      "id": "opencode_opencode_plugin",
+      "community": 9,
+      "norm_label": "plugin"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": ".opencode/package.json",
+      "source_location": "L1",
+      "id": "opencode_package",
+      "community": 10,
+      "norm_label": "package.json"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": ".opencode/package.json",
+      "source_location": "L2",
+      "id": "opencode_package_dependencies",
+      "community": 10,
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "@opencode-ai/plugin",
+      "file_type": "code",
+      "source_file": ".opencode/package.json",
+      "source_location": "L3",
+      "id": "opencode_package_dependencies_opencode_ai_plugin",
+      "community": 10,
+      "norm_label": "@opencode-ai/plugin"
+    },
+    {
+      "label": "graphify.js",
+      "file_type": "code",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": "L1",
+      "id": "plugins_graphify",
+      "community": 11,
+      "norm_label": "graphify.js"
+    },
+    {
+      "label": "GraphifyPlugin()",
+      "file_type": "code",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": "L6",
+      "id": "plugins_graphify_graphifyplugin",
+      "community": 11,
+      "norm_label": "graphifyplugin()"
+    },
+    {
+      "label": "audio.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L1",
+      "id": "js_audio",
+      "community": 4,
+      "norm_label": "audio.js"
+    },
+    {
+      "label": "AudioSystem",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L1",
+      "id": "js_audio_audiosystem",
+      "community": 2,
+      "norm_label": "audiosystem"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L2",
+      "id": "js_audio_audiosystem_constructor",
+      "community": 2,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".init()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L8",
+      "id": "js_audio_audiosystem_init",
+      "community": 2,
+      "norm_label": ".init()"
+    },
+    {
+      "label": ".ensureResumed()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L21",
+      "id": "js_audio_audiosystem_ensureresumed",
+      "community": 2,
+      "norm_label": ".ensureresumed()"
+    },
+    {
+      "label": "._noise()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L27",
+      "id": "js_audio_audiosystem_noise",
+      "community": 2,
+      "norm_label": "._noise()"
+    },
+    {
+      "label": "._env()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L34",
+      "id": "js_audio_audiosystem_env",
+      "community": 2,
+      "norm_label": "._env()"
+    },
+    {
+      "label": ".playGunfire()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L51",
+      "id": "js_audio_audiosystem_playgunfire",
+      "community": 2,
+      "norm_label": ".playgunfire()"
+    },
+    {
+      "label": ".playSwordSwish()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L80",
+      "id": "js_audio_audiosystem_playswordswish",
+      "community": 2,
+      "norm_label": ".playswordswish()"
+    },
+    {
+      "label": ".playSwordHit()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L106",
+      "id": "js_audio_audiosystem_playswordhit",
+      "community": 2,
+      "norm_label": ".playswordhit()"
+    },
+    {
+      "label": ".playKnifeThrow()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L142",
+      "id": "js_audio_audiosystem_playknifethrow",
+      "community": 2,
+      "norm_label": ".playknifethrow()"
+    },
+    {
+      "label": ".playExplosion()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L165",
+      "id": "js_audio_audiosystem_playexplosion",
+      "community": 2,
+      "norm_label": ".playexplosion()"
+    },
+    {
+      "label": ".playHitMarker()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L189",
+      "id": "js_audio_audiosystem_playhitmarker",
+      "community": 2,
+      "norm_label": ".playhitmarker()"
+    },
+    {
+      "label": ".playPickup()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L208",
+      "id": "js_audio_audiosystem_playpickup",
+      "community": 2,
+      "norm_label": ".playpickup()"
+    },
+    {
+      "label": ".playDamage()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L227",
+      "id": "js_audio_audiosystem_playdamage",
+      "community": 2,
+      "norm_label": ".playdamage()"
+    },
+    {
+      "label": ".playDodge()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L247",
+      "id": "js_audio_audiosystem_playdodge",
+      "community": 2,
+      "norm_label": ".playdodge()"
+    },
+    {
+      "label": ".playEnemyDeath()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L268",
+      "id": "js_audio_audiosystem_playenemydeath",
+      "community": 2,
+      "norm_label": ".playenemydeath()"
+    },
+    {
+      "label": ".startAmbiance()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L289",
+      "id": "js_audio_audiosystem_startambiance",
+      "community": 2,
+      "norm_label": ".startambiance()"
+    },
+    {
+      "label": ".stopAmbiance()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L314",
+      "id": "js_audio_audiosystem_stopambiance",
+      "community": 2,
+      "norm_label": ".stopambiance()"
+    },
+    {
+      "label": ".dispose()",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L318",
+      "id": "js_audio_audiosystem_dispose",
+      "community": 2,
+      "norm_label": ".dispose()"
+    },
+    {
+      "label": "effects.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L1",
+      "id": "js_effects",
+      "community": 1,
+      "norm_label": "effects.js"
+    },
+    {
+      "label": "EffectsSystem",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L4",
+      "id": "js_effects_effectssystem",
+      "community": 1,
+      "norm_label": "effectssystem"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L5",
+      "id": "js_effects_effectssystem_constructor",
+      "community": 1,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".addSwordTrail()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L15",
+      "id": "js_effects_effectssystem_addswordtrail",
+      "community": 1,
+      "norm_label": ".addswordtrail()"
+    },
+    {
+      "label": ".spawnBlood()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L52",
+      "id": "js_effects_effectssystem_spawnblood",
+      "community": 1,
+      "norm_label": ".spawnblood()"
+    },
+    {
+      "label": ".spawnExplosion()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L69",
+      "id": "js_effects_effectssystem_spawnexplosion",
+      "community": 1,
+      "norm_label": ".spawnexplosion()"
+    },
+    {
+      "label": ".spawnDust()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L103",
+      "id": "js_effects_effectssystem_spawndust",
+      "community": 1,
+      "norm_label": ".spawndust()"
+    },
+    {
+      "label": ".spawnMuzzleFlash()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L120",
+      "id": "js_effects_effectssystem_spawnmuzzleflash",
+      "community": 1,
+      "norm_label": ".spawnmuzzleflash()"
+    },
+    {
+      "label": ".spawnTracer()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L162",
+      "id": "js_effects_effectssystem_spawntracer",
+      "community": 1,
+      "norm_label": ".spawntracer()"
+    },
+    {
+      "label": ".splitEnemy()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L194",
+      "id": "js_effects_effectssystem_splitenemy",
+      "community": 1,
+      "norm_label": ".splitenemy()"
+    },
+    {
+      "label": ".shake()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L225",
+      "id": "js_effects_effectssystem_shake",
+      "community": 1,
+      "norm_label": ".shake()"
+    },
+    {
+      "label": ".triggerHitStop()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L231",
+      "id": "js_effects_effectssystem_triggerhitstop",
+      "community": 1,
+      "norm_label": ".triggerhitstop()"
+    },
+    {
+      "label": ".createAmbientDust()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L238",
+      "id": "js_effects_effectssystem_createambientdust",
+      "community": 1,
+      "norm_label": ".createambientdust()"
+    },
+    {
+      "label": ".createGrass()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L257",
+      "id": "js_effects_effectssystem_creategrass",
+      "community": 1,
+      "norm_label": ".creategrass()"
+    },
+    {
+      "label": ".createFireLights()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L279",
+      "id": "js_effects_effectssystem_createfirelights",
+      "community": 1,
+      "norm_label": ".createfirelights()"
+    },
+    {
+      "label": ".createDebris()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L323",
+      "id": "js_effects_effectssystem_createdebris",
+      "community": 1,
+      "norm_label": ".createdebris()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L337",
+      "id": "js_effects_effectssystem_update",
+      "community": 1,
+      "norm_label": ".update()"
+    },
+    {
+      "label": ".getShakeOffset()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L396",
+      "id": "js_effects_effectssystem_getshakeoffset",
+      "community": 1,
+      "norm_label": ".getshakeoffset()"
+    },
+    {
+      "label": ".isHitStopped()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L405",
+      "id": "js_effects_effectssystem_ishitstopped",
+      "community": 1,
+      "norm_label": ".ishitstopped()"
+    },
+    {
+      "label": ".cleanup()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L409",
+      "id": "js_effects_effectssystem_cleanup",
+      "community": 1,
+      "norm_label": ".cleanup()"
+    },
+    {
+      "label": "lerp()",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L430",
+      "id": "js_effects_lerp",
+      "community": 1,
+      "norm_label": "lerp()"
+    },
+    {
+      "label": "enemies.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L1",
+      "id": "js_enemies",
+      "community": 4,
+      "norm_label": "enemies.js"
+    },
+    {
+      "label": "EnemyManager",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L4",
+      "id": "js_enemies_enemymanager",
+      "community": 5,
+      "norm_label": "enemymanager"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L5",
+      "id": "js_enemies_enemymanager_constructor",
+      "community": 5,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".startNextWave()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L29",
+      "id": "js_enemies_enemymanager_startnextwave",
+      "community": 5,
+      "norm_label": ".startnextwave()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L46",
+      "id": "js_enemies_enemymanager_update",
+      "community": 5,
+      "norm_label": ".update()"
+    },
+    {
+      "label": ".spawnEnemy()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L94",
+      "id": "js_enemies_enemymanager_spawnenemy",
+      "community": 5,
+      "norm_label": ".spawnenemy()"
+    },
+    {
+      "label": ".checkEnemyAttack()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L111",
+      "id": "js_enemies_enemymanager_checkenemyattack",
+      "community": 5,
+      "norm_label": ".checkenemyattack()"
+    },
+    {
+      "label": ".getNearestEnemy()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L123",
+      "id": "js_enemies_enemymanager_getnearestenemy",
+      "community": 5,
+      "norm_label": ".getnearestenemy()"
+    },
+    {
+      "label": ".getAliveEnemyPositions()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L137",
+      "id": "js_enemies_enemymanager_getaliveenemypositions",
+      "community": 5,
+      "norm_label": ".getaliveenemypositions()"
+    },
+    {
+      "label": ".reset()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L145",
+      "id": "js_enemies_enemymanager_reset",
+      "community": 5,
+      "norm_label": ".reset()"
+    },
+    {
+      "label": ".cleanup()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L166",
+      "id": "js_enemies_enemymanager_cleanup",
+      "community": 5,
+      "norm_label": ".cleanup()"
+    },
+    {
+      "label": "Enemy",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L179",
+      "id": "js_enemies_enemy",
+      "community": 5,
+      "norm_label": "enemy"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L180",
+      "id": "js_enemies_enemy_constructor",
+      "community": 4,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".takeDamage()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L204",
+      "id": "js_enemies_enemy_takedamage",
+      "community": 5,
+      "norm_label": ".takedamage()"
+    },
+    {
+      "label": ".die()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L214",
+      "id": "js_enemies_enemy_die",
+      "community": 5,
+      "norm_label": ".die()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L226",
+      "id": "js_enemies_enemy_update",
+      "community": 5,
+      "norm_label": ".update()"
+    },
+    {
+      "label": "environment.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L1",
+      "id": "js_environment",
+      "community": 4,
+      "norm_label": "environment.js"
+    },
+    {
+      "label": "Environment",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L4",
+      "id": "js_environment_environment",
+      "community": 6,
+      "norm_label": "environment"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L5",
+      "id": "js_environment_environment_constructor",
+      "community": 6,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".build()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L14",
+      "id": "js_environment_environment_build",
+      "community": 6,
+      "norm_label": ".build()"
+    },
+    {
+      "label": ".createGround()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L22",
+      "id": "js_environment_environment_createground",
+      "community": 6,
+      "norm_label": ".createground()"
+    },
+    {
+      "label": ".createTrain()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L57",
+      "id": "js_environment_environment_createtrain",
+      "community": 6,
+      "norm_label": ".createtrain()"
+    },
+    {
+      "label": ".createCover()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L122",
+      "id": "js_environment_environment_createcover",
+      "community": 6,
+      "norm_label": ".createcover()"
+    },
+    {
+      "label": ".createDecorations()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L189",
+      "id": "js_environment_environment_createdecorations",
+      "community": 6,
+      "norm_label": ".createdecorations()"
+    },
+    {
+      "label": ".createSkybox()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L226",
+      "id": "js_environment_environment_createskybox",
+      "community": 6,
+      "norm_label": ".createskybox()"
+    },
+    {
+      "label": ".checkBulletCollision()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L252",
+      "id": "js_environment_environment_checkbulletcollision",
+      "community": 6,
+      "norm_label": ".checkbulletcollision()"
+    },
+    {
+      "label": ".destroyCover()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L307",
+      "id": "js_environment_environment_destroycover",
+      "community": 6,
+      "norm_label": ".destroycover()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L348",
+      "id": "js_environment_environment_update",
+      "community": 6,
+      "norm_label": ".update()"
+    },
+    {
+      "label": ".getCoverPositions()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L355",
+      "id": "js_environment_environment_getcoverpositions",
+      "community": 6,
+      "norm_label": ".getcoverpositions()"
+    },
+    {
+      "label": ".reset()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L359",
+      "id": "js_environment_environment_reset",
+      "community": 6,
+      "norm_label": ".reset()"
+    },
+    {
+      "label": ".cleanup()",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L369",
+      "id": "js_environment_environment_cleanup",
+      "community": 6,
+      "norm_label": ".cleanup()"
+    },
+    {
+      "label": "main.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L1",
+      "id": "js_main",
+      "community": 4,
+      "norm_label": "main.js"
+    },
+    {
+      "label": "Game",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L9",
+      "id": "js_main_game",
+      "community": 0,
+      "norm_label": "game"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L10",
+      "id": "js_main_game_constructor",
+      "community": 0,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".init()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L57",
+      "id": "js_main_game_init",
+      "community": 0,
+      "norm_label": ".init()"
+    },
+    {
+      "label": ".setupRenderer()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L68",
+      "id": "js_main_game_setuprenderer",
+      "community": 0,
+      "norm_label": ".setuprenderer()"
+    },
+    {
+      "label": ".setupScene()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L88",
+      "id": "js_main_game_setupscene",
+      "community": 0,
+      "norm_label": ".setupscene()"
+    },
+    {
+      "label": ".setupPlayer()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L118",
+      "id": "js_main_game_setupplayer",
+      "community": 0,
+      "norm_label": ".setupplayer()"
+    },
+    {
+      "label": ".setupSystems()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L152",
+      "id": "js_main_game_setupsystems",
+      "community": 0,
+      "norm_label": ".setupsystems()"
+    },
+    {
+      "label": ".setupInput()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L179",
+      "id": "js_main_game_setupinput",
+      "community": 0,
+      "norm_label": ".setupinput()"
+    },
+    {
+      "label": ".setupHUD()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L224",
+      "id": "js_main_game_setuphud",
+      "community": 0,
+      "norm_label": ".setuphud()"
+    },
+    {
+      "label": ".setupRestart()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L230",
+      "id": "js_main_game_setuprestart",
+      "community": 0,
+      "norm_label": ".setuprestart()"
+    },
+    {
+      "label": ".swingSword()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L234",
+      "id": "js_main_game_swingsword",
+      "community": 0,
+      "norm_label": ".swingsword()"
+    },
+    {
+      "label": ".throwKnife()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L240",
+      "id": "js_main_game_throwknife",
+      "community": 0,
+      "norm_label": ".throwknife()"
+    },
+    {
+      "label": ".fireAK47()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L247",
+      "id": "js_main_game_fireak47",
+      "community": 0,
+      "norm_label": ".fireak47()"
+    },
+    {
+      "label": ".getAutoAimTarget()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L284",
+      "id": "js_main_game_getautoaimtarget",
+      "community": 0,
+      "norm_label": ".getautoaimtarget()"
+    },
+    {
+      "label": ".killEnemy()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L307",
+      "id": "js_main_game_killenemy",
+      "community": 0,
+      "norm_label": ".killenemy()"
+    },
+    {
+      "label": ".dodgeRoll()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L315",
+      "id": "js_main_game_dodgeroll",
+      "community": 0,
+      "norm_label": ".dodgeroll()"
+    },
+    {
+      "label": ".takeDamage()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L338",
+      "id": "js_main_game_takedamage",
+      "community": 0,
+      "norm_label": ".takedamage()"
+    },
+    {
+      "label": ".showWaveAnnounce()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L352",
+      "id": "js_main_game_showwaveannounce",
+      "community": 0,
+      "norm_label": ".showwaveannounce()"
+    },
+    {
+      "label": ".endGame()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L359",
+      "id": "js_main_game_endgame",
+      "community": 0,
+      "norm_label": ".endgame()"
+    },
+    {
+      "label": ".restartGame()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L367",
+      "id": "js_main_game_restartgame",
+      "community": 0,
+      "norm_label": ".restartgame()"
+    },
+    {
+      "label": ".updatePlayer()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L391",
+      "id": "js_main_game_updateplayer",
+      "community": 0,
+      "norm_label": ".updateplayer()"
+    },
+    {
+      "label": ".updateCamera()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L453",
+      "id": "js_main_game_updatecamera",
+      "community": 0,
+      "norm_label": ".updatecamera()"
+    },
+    {
+      "label": ".updateHUD()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L477",
+      "id": "js_main_game_updatehud",
+      "community": 0,
+      "norm_label": ".updatehud()"
+    },
+    {
+      "label": ".checkPickups()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L492",
+      "id": "js_main_game_checkpickups",
+      "community": 0,
+      "norm_label": ".checkpickups()"
+    },
+    {
+      "label": ".spawnPickups()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L524",
+      "id": "js_main_game_spawnpickups",
+      "community": 0,
+      "norm_label": ".spawnpickups()"
+    },
+    {
+      "label": ".animate()",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L568",
+      "id": "js_main_game_animate",
+      "community": 0,
+      "norm_label": ".animate()"
+    },
+    {
+      "label": "utils.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L1",
+      "id": "js_utils",
+      "community": 4,
+      "norm_label": "utils.js"
+    },
+    {
+      "label": "lerp()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L2",
+      "id": "js_utils_lerp",
+      "community": 4,
+      "norm_label": "lerp()"
+    },
+    {
+      "label": "clamp()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L3",
+      "id": "js_utils_clamp",
+      "community": 4,
+      "norm_label": "clamp()"
+    },
+    {
+      "label": "rand()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L4",
+      "id": "js_utils_rand",
+      "community": 1,
+      "norm_label": "rand()"
+    },
+    {
+      "label": "randInt()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L5",
+      "id": "js_utils_randint",
+      "community": 4,
+      "norm_label": "randint()"
+    },
+    {
+      "label": "vec3lerp()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L7",
+      "id": "js_utils_vec3lerp",
+      "community": 4,
+      "norm_label": "vec3lerp()"
+    },
+    {
+      "label": "distance()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L11",
+      "id": "js_utils_distance",
+      "community": 5,
+      "norm_label": "distance()"
+    },
+    {
+      "label": "makeBlock()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L16",
+      "id": "js_utils_makeblock",
+      "community": 4,
+      "norm_label": "makeblock()"
+    },
+    {
+      "label": "makeCapsuleBody()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L28",
+      "id": "js_utils_makecapsulebody",
+      "community": 4,
+      "norm_label": "makecapsulebody()"
+    },
+    {
+      "label": "makeEnemyBody()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L58",
+      "id": "js_utils_makeenemybody",
+      "community": 4,
+      "norm_label": "makeenemybody()"
+    },
+    {
+      "label": "makePlayerBody()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L110",
+      "id": "js_utils_makeplayerbody",
+      "community": 4,
+      "norm_label": "makeplayerbody()"
+    },
+    {
+      "label": "pointInAABB()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L162",
+      "id": "js_utils_pointinaabb",
+      "community": 4,
+      "norm_label": "pointinaabb()"
+    },
+    {
+      "label": "spheresIntersect()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L166",
+      "id": "js_utils_spheresintersect",
+      "community": 4,
+      "norm_label": "spheresintersect()"
+    },
+    {
+      "label": "randomSpawnPos()",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L173",
+      "id": "js_utils_randomspawnpos",
+      "community": 0,
+      "norm_label": "randomspawnpos()"
+    },
+    {
+      "label": "weapons.js",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L1",
+      "id": "js_weapons",
+      "community": 4,
+      "norm_label": "weapons.js"
+    },
+    {
+      "label": "WeaponSystem",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L4",
+      "id": "js_weapons_weaponsystem",
+      "community": 3,
+      "norm_label": "weaponsystem"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L5",
+      "id": "js_weapons_weaponsystem_constructor",
+      "community": 3,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".setupSwordMesh()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L33",
+      "id": "js_weapons_weaponsystem_setupswordmesh",
+      "community": 3,
+      "norm_label": ".setupswordmesh()"
+    },
+    {
+      "label": ".startSwing()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L65",
+      "id": "js_weapons_weaponsystem_startswing",
+      "community": 3,
+      "norm_label": ".startswing()"
+    },
+    {
+      "label": ".updateSwordSwing()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L91",
+      "id": "js_weapons_weaponsystem_updateswordswing",
+      "community": 3,
+      "norm_label": ".updateswordswing()"
+    },
+    {
+      "label": ".checkSwordHit()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L117",
+      "id": "js_weapons_weaponsystem_checkswordhit",
+      "community": 3,
+      "norm_label": ".checkswordhit()"
+    },
+    {
+      "label": ".getSwordHitData()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L130",
+      "id": "js_weapons_weaponsystem_getswordhitdata",
+      "community": 3,
+      "norm_label": ".getswordhitdata()"
+    },
+    {
+      "label": ".fireAK47()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L135",
+      "id": "js_weapons_weaponsystem_fireak47",
+      "community": 3,
+      "norm_label": ".fireak47()"
+    },
+    {
+      "label": ".startReload()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L164",
+      "id": "js_weapons_weaponsystem_startreload",
+      "community": 3,
+      "norm_label": ".startreload()"
+    },
+    {
+      "label": ".updateReload()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L171",
+      "id": "js_weapons_weaponsystem_updatereload",
+      "community": 3,
+      "norm_label": ".updatereload()"
+    },
+    {
+      "label": ".throwKnife()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L183",
+      "id": "js_weapons_weaponsystem_throwknife",
+      "community": 3,
+      "norm_label": ".throwknife()"
+    },
+    {
+      "label": ".createKnifeMesh()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L213",
+      "id": "js_weapons_weaponsystem_createknifemesh",
+      "community": 3,
+      "norm_label": ".createknifemesh()"
+    },
+    {
+      "label": ".updateThrownKnives()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L232",
+      "id": "js_weapons_weaponsystem_updatethrownknives",
+      "community": 3,
+      "norm_label": ".updatethrownknives()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L295",
+      "id": "js_weapons_weaponsystem_update",
+      "community": 3,
+      "norm_label": ".update()"
+    },
+    {
+      "label": ".getState()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L308",
+      "id": "js_weapons_weaponsystem_getstate",
+      "community": 3,
+      "norm_label": ".getstate()"
+    },
+    {
+      "label": ".addKnifeAmmo()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L323",
+      "id": "js_weapons_weaponsystem_addknifeammo",
+      "community": 3,
+      "norm_label": ".addknifeammo()"
+    },
+    {
+      "label": ".addAkAmmo()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L327",
+      "id": "js_weapons_weaponsystem_addakammo",
+      "community": 3,
+      "norm_label": ".addakammo()"
+    },
+    {
+      "label": ".reset()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L331",
+      "id": "js_weapons_weaponsystem_reset",
+      "community": 3,
+      "norm_label": ".reset()"
+    },
+    {
+      "label": ".cleanup()",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L351",
+      "id": "js_weapons_weaponsystem_cleanup",
+      "community": 3,
+      "norm_label": ".cleanup()"
+    },
+    {
+      "label": "OpenCode Configuration",
+      "file_type": "document",
+      "source_file": ".opencode/opencode.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "opencode_config",
+      "community": 8,
+      "norm_label": "opencode configuration"
+    },
+    {
+      "label": "OpenCode Plugin Dependencies",
+      "file_type": "document",
+      "source_file": ".opencode/package.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "opencode_plugin_deps",
+      "community": 8,
+      "norm_label": "opencode plugin dependencies"
+    },
+    {
+      "label": "Graphify OpenCode Plugin",
+      "file_type": "code",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "GraphifyPlugin",
+      "community": 8,
+      "norm_label": "graphify opencode plugin"
+    },
+    {
+      "label": "Graphify Usage Guide",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "graphify_usage_guide",
+      "community": 8,
+      "norm_label": "graphify usage guide"
+    },
+    {
+      "label": "War Train HTML Entry",
+      "file_type": "document",
+      "source_file": "wartrain/index.html",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "wartrain_html",
+      "community": 12,
+      "norm_label": "war train html entry"
+    },
+    {
+      "label": "Audio System",
+      "file_type": "code",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "AudioSystem",
+      "community": 7,
+      "norm_label": "audio system"
+    },
+    {
+      "label": "Effects System",
+      "file_type": "code",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "EffectsSystem",
+      "community": 7,
+      "norm_label": "effects system"
+    },
+    {
+      "label": "Enemy Manager",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "EnemyManager",
+      "community": 7,
+      "norm_label": "enemy manager"
+    },
+    {
+      "label": "Enemy Entity",
+      "file_type": "code",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "Enemy",
+      "community": 7,
+      "norm_label": "enemy entity"
+    },
+    {
+      "label": "Game Orchestrator",
+      "file_type": "code",
+      "source_file": "wartrain/js/main.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "Game",
+      "community": 7,
+      "norm_label": "game orchestrator"
+    },
+    {
+      "label": "Environment / Level",
+      "file_type": "code",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "Environment",
+      "community": 7,
+      "norm_label": "environment / level"
+    },
+    {
+      "label": "Weapon System",
+      "file_type": "code",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "WeaponSystem",
+      "community": 7,
+      "norm_label": "weapon system"
+    },
+    {
+      "label": "Utility Helpers",
+      "file_type": "code",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "utils_helpers",
+      "community": 13,
+      "norm_label": "utility helpers"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "opencode_opencode",
+      "target": "opencode_opencode_plugin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "opencode_opencode",
+      "target": "opencode_opencode_schema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "opencode_package",
+      "target": "opencode_package_dependencies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "opencode_package_dependencies",
+      "target": "opencode_package_dependencies_opencode_ai_plugin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "plugins_graphify",
+      "target": "plugins_graphify_graphifyplugin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "js_audio",
+      "target": "js_audio_audiosystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_audio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L318",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_dispose",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playdamage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playdodge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L268",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playenemydeath",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L165",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playexplosion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playgunfire",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playhitmarker",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L142",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playknifethrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L208",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playpickup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playswordhit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_playswordswish",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L289",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_startambiance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L314",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem",
+      "target": "js_audio_audiosystem_stopambiance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_audio_audiosystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L229",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playdamage",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L249",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playdodge",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L270",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playenemydeath",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playexplosion",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playgunfire",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playhitmarker",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L144",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playknifethrow",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L210",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playpickup",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L108",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playswordhit",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playswordswish",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L291",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_startambiance",
+      "target": "js_audio_audiosystem_ensureresumed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playdamage",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L253",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playdodge",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L272",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playenemydeath",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L171",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playexplosion",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playgunfire",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L148",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playknifethrow",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playswordhit",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playswordswish",
+      "target": "js_audio_audiosystem_noise",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L70",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_playgunfire",
+      "target": "js_audio_audiosystem_env",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/audio.js",
+      "source_location": "L319",
+      "weight": 1.0,
+      "source": "js_audio_audiosystem_dispose",
+      "target": "js_audio_audiosystem_stopambiance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_effects",
+      "target": "js_effects_effectssystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L430",
+      "weight": 1.0,
+      "source": "js_effects",
+      "target": "js_effects_lerp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_effects",
+      "target": "js_utils",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_effects",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_effects",
+      "target": "js_utils_randint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_effects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_addswordtrail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L409",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L238",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_createambientdust",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L323",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_createdebris",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L279",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_createfirelights",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L257",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_creategrass",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L396",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_getshakeoffset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L405",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_ishitstopped",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L225",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_shake",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_spawnblood",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_spawndust",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_spawnexplosion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_spawnmuzzleflash",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_spawntracer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_splitenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L231",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_triggerhitstop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L337",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem",
+      "target": "js_effects_effectssystem_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_effects_effectssystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_addswordtrail",
+      "target": "js_effects_lerp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_addswordtrail",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_spawnblood",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_spawnexplosion",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_spawndust",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L217",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_splitenemy",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L240",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_createambientdust",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L264",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_creategrass",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L282",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_createfirelights",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/effects.js",
+      "source_location": "L326",
+      "weight": 1.0,
+      "source": "js_effects_effectssystem_createdebris",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L179",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_enemies_enemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_enemies_enemymanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_utils",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_utils_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_utils_distance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_utils_makeenemybody",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_enemies",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_enemies",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_checkenemyattack",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L137",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_getaliveenemypositions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_getnearestenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_reset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_spawnenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_startnextwave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager",
+      "target": "js_enemies_enemymanager_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_enemies_enemymanager",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_update",
+      "target": "js_enemies_enemymanager_startnextwave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_update",
+      "target": "js_enemies_enemy_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_update",
+      "target": "js_enemies_enemymanager_checkenemyattack",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_update",
+      "target": "js_enemies_enemymanager_spawnenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_spawnenemy",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L116",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_checkenemyattack",
+      "target": "js_enemies_enemy_takedamage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_checkenemyattack",
+      "target": "js_utils_distance"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "js_enemies_enemymanager_getnearestenemy",
+      "target": "js_utils_distance"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L180",
+      "weight": 1.0,
+      "source": "js_enemies_enemy",
+      "target": "js_enemies_enemy_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L214",
+      "weight": 1.0,
+      "source": "js_enemies_enemy",
+      "target": "js_enemies_enemy_die",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L204",
+      "weight": 1.0,
+      "source": "js_enemies_enemy",
+      "target": "js_enemies_enemy_takedamage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L226",
+      "weight": 1.0,
+      "source": "js_enemies_enemy",
+      "target": "js_enemies_enemy_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L185",
+      "weight": 1.0,
+      "source": "js_enemies_enemy_constructor",
+      "target": "js_utils_makeenemybody"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "js_enemies_enemy_constructor",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L210",
+      "weight": 1.0,
+      "source": "js_enemies_enemy_takedamage",
+      "target": "js_enemies_enemy_die",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L252",
+      "weight": 1.0,
+      "source": "js_enemies_enemy_update",
+      "target": "js_utils_distance"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": "L271",
+      "weight": 1.0,
+      "source": "js_enemies_enemy_update",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_environment",
+      "target": "js_environment_environment",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_environment",
+      "target": "js_utils",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_environment",
+      "target": "js_utils_makeblock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_environment",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_environment",
+      "target": "js_utils_randint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_environment",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_build",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L252",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_checkbulletcollision",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L369",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L122",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_createcover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L189",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_createdecorations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_createground",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L226",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_createskybox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_createtrain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L307",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_destroycover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L355",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_getcoverpositions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_reset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L348",
+      "weight": 1.0,
+      "source": "js_environment_environment",
+      "target": "js_environment_environment_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_environment_environment",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "js_environment_environment_build",
+      "target": "js_environment_environment_createcover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "js_environment_environment_build",
+      "target": "js_environment_environment_createdecorations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "js_environment_environment_build",
+      "target": "js_environment_environment_createground",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "js_environment_environment_build",
+      "target": "js_environment_environment_createskybox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "js_environment_environment_build",
+      "target": "js_environment_environment_createtrain",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L135",
+      "weight": 1.0,
+      "source": "js_environment_environment_createcover",
+      "target": "js_utils_randint"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "js_environment_environment_createdecorations",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L242",
+      "weight": 1.0,
+      "source": "js_environment_environment_createskybox",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L298",
+      "weight": 1.0,
+      "source": "js_environment_environment_checkbulletcollision",
+      "target": "js_environment_environment_destroycover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/environment.js",
+      "source_location": "L312",
+      "weight": 1.0,
+      "source": "js_environment_environment_destroycover",
+      "target": "js_utils_rand"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L588",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_main_game",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_utils",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_utils_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_utils_makeplayerbody",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_utils_randomspawnpos",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_weapons",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_main",
+      "target": "js_weapons_weaponsystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L568",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_animate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L492",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_checkpickups",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L315",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_dodgeroll",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L359",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_endgame",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L247",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_fireak47",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L284",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_getautoaimtarget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L307",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_killenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L367",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_restartgame",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L224",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setuphud",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L179",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setupinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setupplayer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setuprenderer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L230",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setuprestart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L88",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setupscene",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_setupsystems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L352",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_showwaveannounce",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L524",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_spawnpickups",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L234",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_swingsword",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L338",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_takedamage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L240",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_throwknife",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L453",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_updatecamera",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L477",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_updatehud",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L391",
+      "weight": 1.0,
+      "source": "js_main_game",
+      "target": "js_main_game_updateplayer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "js_main_game_constructor",
+      "target": "js_main_game_init",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_animate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setuphud",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setupinput",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setupplayer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setuprenderer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setuprestart",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setupscene",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "js_main_game_init",
+      "target": "js_main_game_setupsystems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "js_main_game_setupplayer",
+      "target": "js_utils_makeplayerbody"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L243",
+      "weight": 1.0,
+      "source": "js_main_game_throwknife",
+      "target": "js_main_game_getautoaimtarget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L250",
+      "weight": 1.0,
+      "source": "js_main_game_fireak47",
+      "target": "js_main_game_getautoaimtarget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L276",
+      "weight": 1.0,
+      "source": "js_main_game_fireak47",
+      "target": "js_main_game_killenemy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L271",
+      "weight": 1.0,
+      "source": "js_main_game_fireak47",
+      "target": "js_main_game_takedamage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L402",
+      "weight": 1.0,
+      "source": "js_main_game_updateplayer",
+      "target": "js_main_game_fireak47",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L348",
+      "weight": 1.0,
+      "source": "js_main_game_takedamage",
+      "target": "js_main_game_endgame",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L574",
+      "weight": 1.0,
+      "source": "js_main_game_animate",
+      "target": "js_main_game_updateplayer",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L581",
+      "weight": 1.0,
+      "source": "js_main_game_animate",
+      "target": "js_main_game_updatecamera",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L582",
+      "weight": 1.0,
+      "source": "js_main_game_animate",
+      "target": "js_main_game_updatehud",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L577",
+      "weight": 1.0,
+      "source": "js_main_game_animate",
+      "target": "js_main_game_checkpickups",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L494",
+      "weight": 1.0,
+      "source": "js_main_game_checkpickups",
+      "target": "js_main_game_spawnpickups",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": "L527",
+      "weight": 1.0,
+      "source": "js_main_game_spawnpickups",
+      "target": "js_utils_randomspawnpos"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_distance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_lerp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_makeblock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_makecapsulebody",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_makeenemybody",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L110",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_makeplayerbody",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L162",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_pointinaabb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_randint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_randomspawnpos",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_spheresintersect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "js_utils",
+      "target": "js_utils_vec3lerp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_weapons",
+      "target": "js_utils",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "js_utils_vec3lerp",
+      "target": "js_utils_lerp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_weapons",
+      "target": "js_utils_clamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_updateswordswing",
+      "target": "js_utils_clamp"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_utils_randint",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/utils.js",
+      "source_location": "L174",
+      "weight": 1.0,
+      "source": "js_utils_randomspawnpos",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_weapons",
+      "target": "js_utils_rand",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "js_weapons",
+      "target": "js_utils_distance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L239",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_updatethrownknives",
+      "target": "js_utils_distance"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "js_weapons",
+      "target": "js_weapons_weaponsystem",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L327",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_addakammo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L323",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_addknifeammo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_checkswordhit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L351",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_cleanup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L213",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_createknifemesh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L135",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_fireak47",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L308",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_getstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L130",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_getswordhitdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L331",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_reset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_setupswordmesh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L164",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_startreload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_startswing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_throwknife",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L295",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L171",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_updatereload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_updateswordswing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L232",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem",
+      "target": "js_weapons_weaponsystem_updatethrownknives",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_constructor",
+      "target": "js_weapons_weaponsystem_setupswordmesh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L303",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_update",
+      "target": "js_weapons_weaponsystem_updateswordswing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_updateswordswing",
+      "target": "js_weapons_weaponsystem_checkswordhit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L138",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_fireak47",
+      "target": "js_weapons_weaponsystem_startreload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L304",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_update",
+      "target": "js_weapons_weaponsystem_updatereload",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_throwknife",
+      "target": "js_weapons_weaponsystem_createknifemesh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": "L305",
+      "weight": 1.0,
+      "source": "js_weapons_weaponsystem_update",
+      "target": "js_weapons_weaponsystem_updatethrownknives",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".opencode/opencode.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "opencode_config",
+      "target": "GraphifyPlugin"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "source_file": ".opencode/opencode.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "opencode_config",
+      "target": "opencode_plugin_deps"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": ".opencode/package.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "opencode_plugin_deps",
+      "target": "GraphifyPlugin"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "AGENTS.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "GraphifyPlugin",
+      "target": "graphify_usage_guide"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "wartrain/js/audio.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "AudioSystem",
+      "target": "EffectsSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Enemy",
+      "target": "AudioSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "EnemyManager",
+      "target": "AudioSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Game",
+      "target": "AudioSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "WeaponSystem",
+      "target": "AudioSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Enemy",
+      "target": "EffectsSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "EnemyManager",
+      "target": "EffectsSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Game",
+      "target": "EffectsSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "WeaponSystem",
+      "target": "EffectsSystem"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "EnemyManager",
+      "target": "Enemy"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "EnemyManager",
+      "target": "Game"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/weapons.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "WeaponSystem",
+      "target": "Enemy"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Game",
+      "target": "Environment"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "Game",
+      "target": "WeaponSystem"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "combat_hit_flow",
+      "label": "Combat Hit Detection and Feedback Flow",
+      "nodes": [
+        "Game",
+        "WeaponSystem",
+        "Environment",
+        "Enemy",
+        "EffectsSystem",
+        "AudioSystem"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js"
+    },
+    {
+      "id": "enemy_lifecycle_feedback",
+      "label": "Enemy Lifecycle Cross-System Feedback",
+      "nodes": [
+        "EnemyManager",
+        "Enemy",
+        "EffectsSystem",
+        "AudioSystem"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/enemies.js"
+    },
+    {
+      "id": "game_system_init_flow",
+      "label": "Game System Initialization Dependency Chain",
+      "nodes": [
+        "Game",
+        "AudioSystem",
+        "EffectsSystem",
+        "Environment",
+        "WeaponSystem",
+        "EnemyManager"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "wartrain/js/main.js"
+    }
+  ]
+}
