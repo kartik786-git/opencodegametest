@@ -9,8 +9,6 @@ export class WeaponSystem {
     this.audio = audio;
 
     this.currentWeapon = 'ak47';
-    this.swordCooldown = 0;
-    this.swordCombo = { stage: 0, timer: 0 };
     this.akAmmo = 30;
     this.akReserve = 120;
     this.akFireTimer = 0;
@@ -19,10 +17,14 @@ export class WeaponSystem {
     this.knifeCount = 5;
     this.knifeCooldown = 0;
 
-    this.swordSwinging = false;
-    this.swordSwingTimer = 0;
-    this.swordArcHit = false;
     this.swordMesh = null;
+    this.tfx = {
+      active: false, phase: 0, timer: 0, progress: 0,
+      hit: false, window: 0, prevPhase: 0,
+      spinAngle: 0, hitCheckTimer: 0,
+      jumpHeight: 0,
+      trails: [],
+    };
 
     this.thrownKnives = [];
     this.bullets = [];
@@ -30,17 +32,40 @@ export class WeaponSystem {
     this.setupSwordMesh();
   }
 
+  get isTenjiroFluxActive() { return this.tfx.active; }
+  get tenjiroPhase() { return this.tfx.phase; }
+  get tenjiroJumpHeight() { return this.tfx.jumpHeight; }
+
+  getState() {
+    return {
+      currentWeapon: this.currentWeapon,
+      akAmmo: this.akAmmo,
+      akReserve: this.akReserve,
+      akReloading: this.akReloading,
+      akReloadTimer: this.akReloadTimer,
+      knifeCount: this.knifeCount,
+      knifeCooldown: this.knifeCooldown,
+      tenjiroActive: this.tfx.active,
+      tenjiroPhase: this.tfx.phase,
+    };
+  }
+
   setupSwordMesh() {
     const g = new THREE.Group();
-    const bladeMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, metalness: 0.8, roughness: 0.2 });
-    const handleMat = new THREE.MeshStandardMaterial({ color: 0x5a3a1a, roughness: 0.9 });
+    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x88ccff, metalness: 0.9, roughness: 0.15, emissive: 0x4488ff, emissiveIntensity: 0.3 });
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: 0xff8844, emissive: 0xff4400, emissiveIntensity: 0.2 });
 
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.25), bladeMat);
-    blade.position.y = 0.7;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.6, 0.25), bladeMat);
+    blade.position.y = 0.8;
     blade.position.z = 0.05;
     g.add(blade);
 
-    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.06, 0.1), handleMat);
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(0.02, 1.5, 0.3), new THREE.MeshBasicMaterial({ color: 0xaaddff }));
+    edge.position.set(0.05, 0.75, 0);
+    g.add(edge);
+
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.06, 0.15), accentMat);
     guard.position.y = 0.05;
     g.add(guard);
 
@@ -49,90 +74,260 @@ export class WeaponSystem {
     g.add(handle);
 
     const tip = new THREE.Mesh(
-      new THREE.ConeGeometry(0.04, 0.3, 4),
-      new THREE.MeshStandardMaterial({ color: 0xeeeeee, metalness: 0.8, roughness: 0.1 })
+      new THREE.ConeGeometry(0.04, 0.35, 4),
+      new THREE.MeshStandardMaterial({ color: 0x88ddff, metalness: 0.8, roughness: 0.1, emissive: 0x4488ff, emissiveIntensity: 0.4 })
     );
-    tip.position.y = 1.35;
+    tip.position.y = 1.55;
     tip.rotation.x = 0;
     g.add(tip);
 
     this.swordMesh = g;
-    this.swordMesh.position.set(0.6, 0.2, 0.5);
+    this.swordMesh.position.set(0.3, -0.1, 0.4);
     this.swordMesh.rotation.x = -0.3;
     this.player.weaponPivot.add(g);
   }
 
-  startSwing() {
-    if (this.swordCooldown > 0 || this.swordSwinging) return;
-    this.swordSwinging = true;
-    this.swordSwingTimer = 0.4;
-    this.swordArcHit = false;
+  startTenjiroFlux() {
+    if (this.tfx.active) {
+      const p = this.tfx.phase;
+      if (p >= 1 && p <= 3 && this.tfx.window > 0) {
+        this.advanceTenjiroPhase();
+        return;
+      }
+      return;
+    }
+    if (this.tfx.window > 0) return;
 
-    this.swordCombo.stage++;
-    if (this.swordCombo.stage > 2) this.swordCombo.stage = 1;
-    this.swordCombo.timer = 0.6;
+    this.tfx.active = true;
+    this.tfx.phase = 1;
+    this.tfx.timer = 0;
+    this.tfx.progress = 0;
+    this.tfx.hit = false;
+    this.tfx.window = 0;
+    this.tfx.spinAngle = 0;
+    this.tfx.hitCheckTimer = 0;
+    this.tfx.jumpHeight = 0;
 
-    this.audio.playSwordSwish();
-
-    const arcDir = this.swordCombo.stage === 1 ? -1 : 1;
-    const origRotX = -0.3;
-    const origRotZ = 0;
-
-    this._swordAnim = {
-      progress: 0,
-      startRotX: origRotX,
-      startRotZ: origRotZ,
-      endRotX: origRotX + arcDir * Math.PI * 0.6,
-      endRotZ: origRotZ + arcDir * 0.8,
-      isHeavy: this.swordCombo.stage === 2
-    };
+    this.beginPhase();
   }
 
-  updateSwordSwing(dt) {
-    if (!this.swordSwinging) return;
+  advanceTenjiroPhase() {
+    if (this.tfx.phase < 4) {
+      this.tfx.phase++;
+      this.tfx.timer = 0;
+      this.tfx.progress = 0;
+      this.tfx.hit = false;
+      this.tfx.window = 0;
+      this.beginPhase();
+    }
+  }
 
-    this.swordSwingTimer -= dt;
-    const anim = this._swordAnim;
-    if (anim) {
-      anim.progress += dt * 3;
-      const t = clamp(anim.progress, 0, 1);
+  beginPhase() {
+    const p = this.tfx.phase;
+    this.audio.playSwordSwish();
+    this.effects.shake(0.03, 0.05);
+
+    if (p === 5) {
+      this.tfx.jumpHeight = 0;
+      this.effects.spawnDust(this.player.mesh.position, 10);
+    }
+    if (p === 6) {
+      this.effects.shake(0.08, 0.15);
+    }
+  }
+
+  getPhaseData(phase) {
+    const phases = {
+      1: { duration: 0.25, damage: 20, range: 3, arcAngle: Math.PI * 0.7, trailColor: 0x4488ff,
+           startRX: -0.3, startRZ: 0.6, endRX: 1.8, endRZ: -0.9 },
+      2: { duration: 0.25, damage: 25, range: 3.2, arcAngle: Math.PI * 0.75, trailColor: 0x66aaff,
+           startRX: 1.8, startRZ: -0.9, endRX: -1.2, endRZ: 0.7 },
+      3: { duration: 0.30, damage: 30, range: 3.5, arcAngle: Math.PI * 0.8, trailColor: 0x88ccff,
+           startRX: -1.2, endRX: 0.3, startRZ: 0.7, endRZ: -1.4 },
+      4: { duration: 0.35, damage: 40, range: 4, arcAngle: Math.PI * 0.85, trailColor: 0xff8844,
+           startRX: 0.3, startRZ: -1.4, endRX: 2.2, endRZ: 0.5 },
+      5: { duration: 1.0, damage: 15, range: 4, arcAngle: Math.PI * 0.5, trailColor: 0xff6600 },
+      6: { duration: 0.4, damage: 60, range: 5, arcAngle: Math.PI * 0.4, trailColor: 0xff2200,
+           startRX: -2.0, startRZ: 0, endRX: 1.8, endRZ: 0 },
+    };
+    return phases[phase] || phases[1];
+  }
+
+  updateTenjiroFlux(dt, enemies) {
+    if (!this.tfx.active) return;
+
+    this.tfx.timer += dt;
+
+    const p = this.tfx.phase;
+    const pd = this.getPhaseData(p);
+
+    if (p >= 1 && p <= 4) {
+      const t = clamp(this.tfx.timer / pd.duration, 0, 1);
       const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-      this.swordMesh.rotation.x = anim.startRotX + (anim.endRotX - anim.startRotX) * ease;
-      this.swordMesh.rotation.z = anim.startRotZ + (anim.endRotZ - anim.startRotZ) * ease;
 
-      if (t >= 0.5 && !this.swordArcHit) {
-        this.swordArcHit = true;
-        this.checkSwordHit(anim.isHeavy);
+      this.swordMesh.rotation.x = pd.startRX + (pd.endRX - pd.startRX) * ease;
+      this.swordMesh.rotation.z = pd.startRZ + (pd.endRZ - pd.startRZ) * ease;
+
+      if (t >= 0.4 && !this.tfx.hit) {
+        this.tfx.hit = true;
+        this.applyTenjiroHit(pd.damage, pd.range, pd.trailColor || 0x4488ff, enemies);
+        if (pd.trailColor) {
+          this.spawnSwordTrail(pd.trailColor);
+        }
+        this.tfx.window = 0.4;
       }
 
       if (t >= 1) {
-        this.swordMesh.rotation.x = -0.3;
-        this.swordMesh.rotation.z = 0;
-        this.swordSwinging = false;
-        this.swordCooldown = 0.3;
+        if (this.tfx.window <= 0 && p < 4) {
+          this.endTenjiroFlux();
+          return;
+        }
+        if (p < 4) {
+          this.swordMesh.rotation.x = pd.startRX;
+          this.swordMesh.rotation.z = pd.startRZ;
+        }
+        if (p === 4) {
+          this.tfx.phase = 5;
+          this.tfx.timer = 0;
+          this.tfx.progress = 0;
+          this.tfx.hit = false;
+          this.beginPhase();
+        }
+      }
+    }
+
+    if (p === 5) {
+      const t = clamp(this.tfx.timer / pd.duration, 0, 1);
+
+      this.tfx.jumpHeight = Math.sin(t * Math.PI) * 3.5;
+      this.tfx.spinAngle += dt * 14;
+      this.player.mesh.rotation.y += dt * 14;
+
+      const spin = this.tfx.spinAngle;
+      this.swordMesh.rotation.x = -0.5 + Math.sin(spin) * 0.8;
+      this.swordMesh.rotation.z = Math.cos(spin) * 0.6;
+      this.swordMesh.position.x = 0.5 + Math.sin(spin * 1.5) * 0.2;
+
+      this.tfx.hitCheckTimer -= dt;
+      if (this.tfx.hitCheckTimer <= 0) {
+        this.tfx.hitCheckTimer = 0.12;
+        this.applyTenjiroHit(pd.damage, pd.range, pd.trailColor || 0x4488ff, enemies);
+        if (Math.random() < 0.3) this.spawnSwordTrail(pd.trailColor);
+      }
+
+      if (t >= 1) {
+        this.tfx.phase = 6;
+        this.tfx.timer = 0;
+        this.tfx.progress = 0;
+        this.tfx.hit = false;
+        this.beginPhase();
+      }
+    }
+
+    if (p === 6) {
+      const t = clamp(this.tfx.timer / pd.duration, 0, 1);
+      const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+
+      this.tfx.jumpHeight = 3.5 * (1 - ease);
+      this.swordMesh.rotation.x = pd.startRX + (pd.endRX - pd.startRX) * ease;
+      this.swordMesh.rotation.z = pd.startRZ + (pd.endRZ - pd.startRZ) * ease;
+
+      if (t >= 0.5 && !this.tfx.hit) {
+        this.tfx.hit = true;
+        this.applyTenjiroHit(pd.damage, pd.range, pd.trailColor || 0x4488ff, enemies);
+        this.finisherImpact(enemies);
+        this.effects.shake(0.3, 0.5);
+        this.effects.triggerHitStop(0.15);
+      }
+
+      if (t >= 1) {
+        this.endTenjiroFlux();
       }
     }
   }
 
-  checkSwordHit(isHeavy) {
+  applyTenjiroHit(damage, range, trailColor, enemies) {
     const origin = this.player.mesh.position.clone();
-    origin.y += 0.5;
-    const forward = new THREE.Vector3(0, 0, -1);
-    forward.applyQuaternion(this.player.mesh.quaternion);
+    origin.y += this.tfx.jumpHeight + 0.5;
 
-    const range = isHeavy ? 4 : 3;
-    const arcAngle = isHeavy ? Math.PI * 0.3 : Math.PI * 0.8;
-    const damage = isHeavy ? 35 : 25;
+    let hitCount = 0;
+    for (const e of enemies) {
+      if (e.dead) continue;
+      const dist = e.mesh.position.distanceTo(origin);
+      if (dist > range) continue;
+      e.takeDamage(damage);
+      this.effects.spawnBlood(e.mesh.position, 4);
+      this.effects.shake(0.06, 0.08);
+      this.audio.playSwordHit();
+      if (this.tfx.phase >= 4) this.audio.playHitMarker();
+      hitCount++;
+    }
 
-    return { origin, forward, range, arcAngle, damage, isHeavy };
+    if (hitCount > 0) {
+      this.effects.spawnHitRing(origin, trailColor, range);
+      this.effects.spawnSlashEffect(origin, trailColor);
+    }
   }
 
-  getSwordHitData() {
-    if (!this.swordArcHit) return null;
-    return this._lastSwordHit;
+  spawnSwordTrail(color) {
+    const startPos = this.swordMesh.getWorldPosition(new THREE.Vector3());
+    const endPos = startPos.clone().add(
+      new THREE.Vector3(rand(-1, 1), rand(-0.5, 0.5), rand(-1, 1))
+    );
+    this.effects.addSwordTrail(startPos, endPos, color);
   }
 
-  fireAK47(targetPos) {
+  finisherImpact(enemies) {
+    const pos = this.player.mesh.position.clone();
+    pos.y = 0;
+
+    this.effects.spawnExplosion(pos, 0xff4400, 25);
+    this.effects.spawnDust(pos, 15);
+    this.effects.spawnBlood(pos, 10);
+
+    for (const e of enemies) {
+      if (e.dead) continue;
+      const dist = e.mesh.position.distanceTo(pos);
+      if (dist < 6) {
+        const pushDir = new THREE.Vector3()
+          .copy(e.mesh.position).sub(pos).normalize();
+        e.mesh.position.x += pushDir.x * (1 - dist / 6) * 3;
+        e.mesh.position.z += pushDir.z * (1 - dist / 6) * 3;
+        e.takeDamage(20);
+      }
+    }
+
+    const finisherEl = document.createElement('div');
+    finisherEl.textContent = '✦ FINISHER HIT ✦';
+    finisherEl.style.cssText = `
+      position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
+      font: bold 48px Arial; color: #ff4400;
+      text-shadow: 0 0 20px rgba(255,68,0,0.8), 0 0 40px rgba(255,68,0,0.4);
+      pointer-events: none; z-index: 50;
+      opacity: 0; transition: opacity 0.1s;
+    `;
+    document.body.appendChild(finisherEl);
+    requestAnimationFrame(() => finisherEl.style.opacity = '1');
+    setTimeout(() => {
+      finisherEl.style.transition = 'opacity 0.5s';
+      finisherEl.style.opacity = '0';
+      setTimeout(() => finisherEl.remove(), 500);
+    }, 800);
+  }
+
+  endTenjiroFlux() {
+    this.tfx.active = false;
+    this.tfx.phase = 0;
+    this.tfx.timer = 0;
+    this.tfx.jumpHeight = 0;
+    this.player.mesh.position.y = 0.3;
+    this.swordMesh.rotation.x = -0.3;
+    this.swordMesh.rotation.z = 0;
+    this.swordMesh.position.x = 0.3;
+    this.tfx.window = 0.5;
+  }
+
+  fireAK47(targetPos, aimDir) {
     if (this.akReloading) return false;
     if (this.akAmmo <= 0) {
       this.startReload();
@@ -147,9 +342,8 @@ export class WeaponSystem {
 
     const muzzlePos = this.player.mesh.position.clone();
     muzzlePos.y += 0.7;
-    const forward = new THREE.Vector3(0, 0, -1);
-    forward.applyQuaternion(this.player.mesh.quaternion);
-    muzzlePos.add(forward.clone().multiplyScalar(1));
+    const forward = aimDir ? aimDir.clone() : new THREE.Vector3(0, 0, 1).applyQuaternion(this.player.mesh.quaternion);
+    muzzlePos.add(forward.clone().multiplyScalar(1.2));
 
     this.effects.spawnMuzzleFlash(muzzlePos, forward);
 
@@ -293,31 +487,13 @@ export class WeaponSystem {
   }
 
   update(dt, enemies) {
-    this.swordCooldown = Math.max(0, this.swordCooldown - dt);
-    this.swordCombo.timer = Math.max(0, this.swordCombo.timer - dt);
-    if (this.swordCombo.timer <= 0 && !this.swordSwinging) this.swordCombo.stage = 0;
-
     this.akFireTimer = Math.max(0, this.akFireTimer - dt);
     this.knifeCooldown = Math.max(0, this.knifeCooldown - dt);
+    this.tfx.window = Math.max(0, this.tfx.window - dt);
 
-    this.updateSwordSwing(dt);
+    this.updateTenjiroFlux(dt, enemies);
     this.updateReload(dt);
     this.updateThrownKnives(dt, enemies);
-  }
-
-  getState() {
-    return {
-      currentWeapon: this.currentWeapon,
-      swordCooldown: this.swordCooldown,
-      swordCombo: this.swordCombo,
-      akAmmo: this.akAmmo,
-      akReserve: this.akReserve,
-      akReloading: this.akReloading,
-      akReloadTimer: this.akReloadTimer,
-      knifeCount: this.knifeCount,
-      knifeCooldown: this.knifeCooldown,
-      swordSwinging: this.swordSwinging
-    };
   }
 
   addKnifeAmmo(amount) {
@@ -329,8 +505,6 @@ export class WeaponSystem {
   }
 
   reset() {
-    this.swordCooldown = 0;
-    this.swordCombo = { stage: 0, timer: 0 };
     this.akAmmo = 30;
     this.akReserve = 120;
     this.akFireTimer = 0;
@@ -338,9 +512,7 @@ export class WeaponSystem {
     this.akReloadTimer = 0;
     this.knifeCount = 5;
     this.knifeCooldown = 0;
-    this.swordSwinging = false;
-    this.swordSwingTimer = 0;
-    this.swordArcHit = false;
+    this.endTenjiroFlux();
 
     for (const k of this.thrownKnives) {
       this.scene.remove(k.mesh);

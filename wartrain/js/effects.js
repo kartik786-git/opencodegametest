@@ -191,6 +191,198 @@ export class EffectsSystem {
     fade();
   }
 
+  spawnDamageNumber(pos, damage, color) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    ctx.font = 'bold 48px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.8)';
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = color || '#ff4444';
+    ctx.fillText('-' + damage, 64, 32);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.needsUpdate = true;
+    const mat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });
+    const sprite = new THREE.Sprite(mat);
+    sprite.position.copy(pos);
+    sprite.position.y += 1.5;
+    sprite.scale.set(2, 1, 1);
+    this.scene.add(sprite);
+
+    const startTime = performance.now();
+    const lifetime = 800;
+    const vy = 2.5;
+    const bounce = 0.5 + Math.random() * 0.5;
+
+    const animate = () => {
+      const elapsed = performance.now() - startTime;
+      const t = Math.min(elapsed / lifetime, 1);
+      if (t >= 1) {
+        this.scene.remove(sprite);
+        mat.dispose();
+        texture.dispose();
+        return;
+      }
+      sprite.position.y += vy * 0.016;
+      sprite.position.x += Math.sin(elapsed * 0.005) * 0.3 * 0.016;
+      sprite.material.opacity = 1 - t * t;
+      requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  spawnHitRing(pos, color, radius) {
+    const ringGeo = new THREE.RingGeometry(0.05, 0.2, 24);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: color || 0xffffff,
+      transparent: true,
+      opacity: 0.8,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.set(pos.x, 0.05, pos.z);
+    ring.rotation.x = -Math.PI / 2;
+    this.scene.add(ring);
+
+    let life = 0.4;
+    const maxScale = radius * 2;
+    const animate = () => {
+      life -= 0.016;
+      if (life <= 0) {
+        this.scene.remove(ring);
+        ringGeo.dispose();
+        ringMat.dispose();
+        return;
+      }
+      const t = 1 - life / 0.4;
+      ring.scale.setScalar(1 + t * maxScale);
+      ringMat.opacity = (1 - t) * 0.8;
+      requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  spawnSlashEffect(pos, color) {
+    const arc = new THREE.Mesh(
+      new THREE.RingGeometry(0.5, 1.2, 16),
+      new THREE.MeshBasicMaterial({
+        color: color || 0xffffff,
+        transparent: true,
+        opacity: 0.6,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    arc.position.copy(pos);
+    arc.position.y += 0.3;
+    arc.rotation.x = Math.random() > 0.5 ? 0 : Math.PI;
+    arc.rotation.y = rand(0, Math.PI * 2);
+    arc.rotation.z = rand(-0.5, 0.5);
+    this.scene.add(arc);
+
+    let life = 0.25;
+    const animate = () => {
+      life -= 0.016;
+      if (life <= 0) {
+        this.scene.remove(arc);
+        arc.geometry.dispose();
+        arc.material.dispose();
+        return;
+      }
+      const t = 1 - life / 0.25;
+      arc.scale.setScalar(1 + t * 2);
+      arc.material.opacity = (1 - t) * 0.6;
+      requestAnimationFrame(animate);
+    };
+    animate();
+  }
+
+  spawnImpactSpark(pos) {
+    for (let i = 0; i < 8; i++) {
+      const size = rand(0.02, 0.06);
+      const geo = new THREE.SphereGeometry(size, 3, 3);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0xffff88,
+        transparent: true,
+        opacity: 1
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      const vel = new THREE.Vector3(rand(-4, 4), rand(1, 5), rand(-4, 4));
+      this.scene.add(mesh);
+      this.particles.push({ mesh, vel, life: rand(0.15, 0.3), decay: 0.04 });
+    }
+  }
+
+  spawnBulletImpact(pos, normal) {
+    for (let i = 0; i < 5; i++) {
+      const s = rand(0.03, 0.08);
+      const geo = new THREE.SphereGeometry(s, 3, 3);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0xaaaacc,
+        transparent: true,
+        opacity: 0.8
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      mesh.position.y += 0.05;
+      const vel = new THREE.Vector3(rand(-2, 2), rand(0.5, 3), rand(-2, 2));
+      this.scene.add(mesh);
+      this.particles.push({ mesh, vel, life: rand(0.2, 0.5), decay: 0.02 });
+    }
+    const dustGeo = new THREE.SphereGeometry(0.1, 4, 4);
+    const dustMat = new THREE.MeshBasicMaterial({
+      color: 0x887766, transparent: true, opacity: 0.4
+    });
+    const dust = new THREE.Mesh(dustGeo, dustMat);
+    dust.position.set(pos.x, 0.05, pos.z);
+    this.scene.add(dust);
+    this.particles.push({ mesh: dust, vel: new THREE.Vector3(0, 0.5, 0), life: 0.4, decay: 0.015 });
+  }
+
+  spawnEnemyDeathParticles(pos) {
+    for (let i = 0; i < 12; i++) {
+      const s = rand(0.08, 0.2);
+      const geo = new THREE.SphereGeometry(s, 3, 3);
+      const mat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color().setHSL(rand(0, 0.1), 1, rand(0.3, 0.6)),
+        transparent: true,
+        opacity: 1
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      mesh.position.y += rand(0, 0.5);
+      const vel = new THREE.Vector3(rand(-6, 6), rand(2, 8), rand(-6, 6));
+      this.scene.add(mesh);
+      this.particles.push({ mesh, vel, life: rand(0.4, 1.0), decay: 0.025 });
+    }
+  }
+
+  spawnSmokePuff(pos, count) {
+    for (let i = 0; i < (count || 5); i++) {
+      const s = rand(0.2, 0.4);
+      const geo = new THREE.SphereGeometry(s, 5, 5);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x888888,
+        transparent: true,
+        opacity: 0.3
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(pos);
+      mesh.position.y += 0.5;
+      const vel = new THREE.Vector3(rand(-1, 1), rand(0.5, 2), rand(-1, 1));
+      this.scene.add(mesh);
+      this.particles.push({ mesh, vel, life: rand(0.5, 1.0), decay: 0.012 });
+    }
+  }
+
   splitEnemy(pos, color) {
     const halves = [];
     for (let side of [-1, 1]) {

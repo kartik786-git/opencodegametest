@@ -16,6 +16,7 @@ export class Environment {
     this.createTrain();
     this.createCover();
     this.createDecorations();
+    this.createWarDecorations();
     this.createSkybox();
   }
 
@@ -23,8 +24,8 @@ export class Environment {
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(80, 80),
       new THREE.MeshStandardMaterial({
-        color: 0x8a7a5a,
-        roughness: 0.9,
+        color: 0x6a5a3a,
+        roughness: 0.95,
         metalness: 0.0
       })
     );
@@ -33,9 +34,9 @@ export class Environment {
     this.scene.add(ground);
 
     const detail = new THREE.Mesh(
-      new THREE.PlaneGeometry(80, 80, 40, 40),
+      new THREE.PlaneGeometry(80, 80, 60, 60),
       new THREE.MeshStandardMaterial({
-        color: 0x7a6a4a,
+        color: 0x5a4a2a,
         roughness: 1,
         wireframe: false
       })
@@ -48,10 +49,36 @@ export class Environment {
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
-      pos.setY(i, Math.sin(x * 0.3) * Math.cos(z * 0.3) * 0.08 + Math.random() * 0.04);
+      pos.setY(i, Math.sin(x * 0.3) * Math.cos(z * 0.3) * 0.1 + Math.sin(x * 0.8 + z * 0.6) * 0.04);
     }
     pos.needsUpdate = true;
     detail.geometry.computeVertexNormals();
+
+    this.createCraters();
+  }
+
+  createCraters() {
+    const craterMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 1 });
+    for (let i = 0; i < 6; i++) {
+      const cx = rand(-18, 18);
+      const cz = rand(-18, 18);
+      if (Math.abs(cx) < 5 && Math.abs(cz) < 5) continue;
+      const crater = new THREE.Mesh(
+        new THREE.CircleGeometry(rand(0.5, 1.2), 10),
+        craterMat
+      );
+      crater.rotation.x = -Math.PI / 2;
+      crater.position.set(cx, 0.02, cz);
+      this.scene.add(crater);
+
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(rand(0.5, 1.2), 0.05, 4, 10),
+        new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 1 })
+      );
+      rim.rotation.x = -Math.PI / 2;
+      rim.position.set(cx, 0.03, cz);
+      this.scene.add(rim);
+    }
   }
 
   createTrain() {
@@ -60,6 +87,7 @@ export class Environment {
     const locoMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.6, metalness: 0.3 });
     const redMat = new THREE.MeshStandardMaterial({ color: 0x882222, roughness: 0.7 });
     const wheelMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.9, metalness: 0.5 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xcc8844, roughness: 0.3, metalness: 0.7 });
 
     const body = new THREE.Mesh(new THREE.BoxGeometry(2, 1.5, 5), locoMat);
     body.position.set(0, 0.75, 0);
@@ -76,6 +104,28 @@ export class Environment {
     chimney.castShadow = true;
     trainGroup.add(chimney);
 
+    const boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 2.5, 8), locoMat);
+    boiler.rotation.x = Math.PI / 2;
+    boiler.position.set(0, 0.9, 1.0);
+    trainGroup.add(boiler);
+
+    const headlight = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffaa })
+    );
+    headlight.position.set(0, 0.9, 2.6);
+    trainGroup.add(headlight);
+    this.trainHeadlight = headlight;
+
+    const headlightGlow = new THREE.PointLight(0xffaa44, 0.3, 8);
+    headlightGlow.position.set(-10, 1.5, -22);
+    this.scene.add(headlightGlow);
+    this.trainLight = headlightGlow;
+
+    const whistle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.2, 6), brassMat);
+    whistle.position.set(0.3, 2.2, 2.4);
+    trainGroup.add(whistle);
+
     for (let i = -2; i <= 2; i += 0.8) {
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.15, 8), wheelMat);
       w.rotation.x = Math.PI / 2;
@@ -86,9 +136,15 @@ export class Environment {
       trainGroup.add(w2);
     }
 
+    const cowCatcher = new THREE.Mesh(
+      new THREE.BoxGeometry(1.2, 0.3, 0.3),
+      locoMat
+    );
+    cowCatcher.position.set(0, 0.2, 2.65);
+    trainGroup.add(cowCatcher);
+
     this.trainParts.push(trainGroup);
 
-    const carriages = [];
     for (let c = 0; c < 3; c++) {
       const car = new THREE.Mesh(
         new THREE.BoxGeometry(2, 1.2, 6),
@@ -98,23 +154,40 @@ export class Environment {
       car.castShadow = true;
       this.trainParts.push(car);
       trainGroup.add(car);
+
+      for (let side of [-1, 1]) {
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.1, 8), wheelMat);
+        wheel.rotation.x = Math.PI / 2;
+        wheel.position.set(side * 0.6, 0.15, 0);
+        car.add(wheel);
+      }
     }
 
     trainGroup.position.set(-15, 0, -25);
     this.scene.add(trainGroup);
     this.trainGroup = trainGroup;
+    this.trainSmokeTimer = 0;
 
     const tracks = new THREE.Mesh(
-      new THREE.BoxGeometry(0.4, 0.05, 60),
+      new THREE.BoxGeometry(0.6, 0.05, 60),
       new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.6, roughness: 0.8 })
     );
     tracks.position.set(-10, 0.03, -25);
     this.scene.add(tracks);
 
     const tracks2 = tracks.clone();
-    tracks2.position.set(-10, 0.03, -24);
+    tracks2.position.set(-10, 0.03, -23.5);
     tracks2.material = tracks.material.clone();
     this.scene.add(tracks2);
+
+    for (let i = -30; i <= 30; i += 0.8) {
+      const tie = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 0.04, 0.15),
+        new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: 1 })
+      );
+      tie.position.set(-10, 0.02, i);
+      this.scene.add(tie);
+    }
 
     this.trainBasePos = new THREE.Vector3(-10, 0, -25);
   }
@@ -225,27 +298,115 @@ export class Environment {
 
   createSkybox() {
     const skyMat = new THREE.MeshBasicMaterial({
-      color: 0x1a1a2e,
+      color: 0x0a0a1e,
       side: THREE.BackSide
     });
     const sky = new THREE.Mesh(new THREE.BoxGeometry(200, 200, 200), skyMat);
     this.scene.add(sky);
 
-    const fogMat = new THREE.MeshBasicMaterial({
-      color: 0xcc8844,
-      transparent: true,
-      opacity: 0.15,
-      side: THREE.DoubleSide
-    });
-    for (let i = 0; i < 5; i++) {
+    const stars = new THREE.Points(
+      new THREE.BufferGeometry(),
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.3, transparent: true, opacity: 0.8 })
+    );
+    const starPos = [];
+    for (let i = 0; i < 400; i++) {
+      const theta = rand(0, Math.PI * 2);
+      const phi = rand(0, Math.PI);
+      const r = 95;
+      starPos.push(r * Math.sin(phi) * Math.cos(theta));
+      starPos.push(r * Math.cos(phi));
+      starPos.push(r * Math.sin(phi) * Math.sin(theta));
+    }
+    stars.geometry.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+    this.scene.add(stars);
+
+    const moon = new THREE.Mesh(
+      new THREE.SphereGeometry(2, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xddddaa })
+    );
+    moon.position.set(35, 25, -40);
+    this.scene.add(moon);
+
+    const moonGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(3, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0x8888ff, transparent: true, opacity: 0.1 })
+    );
+    moonGlow.position.copy(moon.position);
+    this.scene.add(moonGlow);
+
+    for (let i = 0; i < 3; i++) {
       const cloud = new THREE.Mesh(
-        new THREE.SphereGeometry(rand(2, 5), 6, 6),
-        fogMat.clone()
+        new THREE.SphereGeometry(rand(3, 6), 6, 6),
+        new THREE.MeshBasicMaterial({
+          color: 0x222244,
+          transparent: true,
+          opacity: rand(0.1, 0.2)
+        })
       );
-      cloud.material.opacity = rand(0.05, 0.12);
-      cloud.position.set(rand(-30, 0), rand(8, 20), rand(-30, -15));
-      cloud.scale.x = rand(2, 4);
+      cloud.position.set(rand(-40, 10), rand(12, 25), rand(-40, -20));
+      cloud.scale.x = rand(3, 5);
       this.scene.add(cloud);
+    }
+  }
+
+  createWarDecorations() {
+    const barrelMat = new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.8, metalness: 0.3 });
+
+    for (let i = 0; i < 4; i++) {
+      const bx = rand(-15, 15);
+      const bz = rand(-15, 15);
+      if (Math.abs(bx) < 5 && Math.abs(bz) < 5) continue;
+
+      const barrel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.3, 0.35, 0.6, 8),
+        barrelMat
+      );
+      barrel.position.set(bx, 0.3, bz);
+      barrel.castShadow = true;
+      this.scene.add(barrel);
+      this.coverObjects.push({
+        mesh: barrel,
+        maxHp: 40, hp: 40,
+        pos: new THREE.Vector3(bx, 0, bz),
+        halfExtents: new THREE.Vector3(0.35, 0.3, 0.35)
+      });
+
+      if (i < 3) {
+        const fire = new THREE.Mesh(
+          new THREE.ConeGeometry(0.15, 0.3, 5),
+          new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.8 })
+        );
+        fire.position.set(bx, 0.7, bz);
+        this.scene.add(fire);
+        const glow = new THREE.Mesh(
+          new THREE.SphereGeometry(0.3, 4, 4),
+          new THREE.MeshBasicMaterial({ color: 0xff4400, transparent: true, opacity: 0.15 })
+        );
+        glow.position.set(bx, 0.6, bz);
+        this.scene.add(glow);
+        const fireLight = new THREE.PointLight(0xff4400, 0.3, 5);
+        fireLight.position.set(bx, 0.8, bz);
+        this.scene.add(fireLight);
+      }
+    }
+  }
+
+  update(dt, effects) {
+    if (this.trainGroup) {
+      this.trainPos += dt * this.trainSpeed;
+      this.trainGroup.position.x = this.trainBasePos.x + Math.sin(this.trainPos * 0.1) * 2;
+
+      this.trainSmokeTimer -= dt;
+      if (this.trainSmokeTimer <= 0) {
+        this.trainSmokeTimer = 0.15;
+        if (effects) {
+          const smokePos = new THREE.Vector3(-15, 2.5, -25);
+          effects.spawnDust(smokePos, 2);
+        }
+      }
+    }
+    if (this.trainLight) {
+      this.trainLight.intensity = 0.2 + Math.sin(Date.now() * 0.003) * 0.1;
     }
   }
 

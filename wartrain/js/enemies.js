@@ -28,7 +28,7 @@ export class EnemyManager {
 
   startNextWave() {
     this.wave++;
-    const count = Math.min(5 + (this.wave - 1) * 2, 20);
+    const count = Math.min(4 + this.wave * 3, 25);
     this.enemiesPerWave = count;
     this.enemiesRemaining = count;
     this.waveActive = true;
@@ -38,7 +38,7 @@ export class EnemyManager {
       this.spawnQueue.push(i);
     }
     this.spawnTimer = 0;
-    this.spawnInterval = Math.max(0.3, 1.0 - this.wave * 0.03);
+    this.spawnInterval = Math.max(0.25, 0.8 - this.wave * 0.04);
 
     if (this.waveStartCallback) this.waveStartCallback(this.wave);
   }
@@ -184,7 +184,7 @@ export class Enemy {
 
     this.mesh = makeEnemyBody();
     this.mesh.position.copy(position);
-    this.mesh.position.y = 0;
+    this.mesh.position.y = 0.6;
     scene.add(this.mesh);
 
     this.maxHp = 50 + wave * 10;
@@ -205,6 +205,30 @@ export class Enemy {
     if (this.dead) return;
     this.hp -= amount;
     this.effects.spawnBlood(this.mesh.position, 3);
+    this.effects.spawnDamageNumber(this.mesh.position, amount);
+
+    this.mesh.traverse((child) => {
+      if (child.isMesh && child.material && child.material.color) {
+        const orig = child.material.color.getHex();
+        child.material.color.setHex(0xffffff);
+        child.material.emissive = child.material.emissive || new THREE.Color(0x000000);
+        child.material.emissive.setHex(0xff4400);
+        child.material.emissiveIntensity = 0.5;
+        setTimeout(() => {
+          if (child.material) {
+            child.material.color.setHex(orig);
+            child.material.emissive.setHex(0x000000);
+            child.material.emissiveIntensity = 0;
+          }
+        }, 80);
+      }
+    });
+
+    const stagger = 0.08;
+    this.mesh.position.y = 0.75;
+    setTimeout(() => {
+      if (!this.dead) this.mesh.position.y = 0.6;
+    }, stagger * 1000);
 
     if (this.hp <= 0) {
       this.die();
@@ -215,7 +239,9 @@ export class Enemy {
     this.dead = true;
     this.deathTimer = 3.0;
     this.audio.playEnemyDeath();
-    this.effects.shake(0.1, 0.2);
+    this.effects.shake(0.15, 0.3);
+    this.effects.spawnExplosion(this.mesh.position, 0xff4400, 15);
+    this.effects.spawnDust(this.mesh.position, 8);
 
     const halves = this.effects.splitEnemy(this.mesh.position, 0x5c3a1e);
     this.ragdollParts = halves;
@@ -275,6 +301,6 @@ export class Enemy {
       this.mesh.position.z += Math.sin(this.wanderAngle) * this.speed * 0.5 * dt;
     }
 
-    this.mesh.position.y = 0;
+    this.mesh.position.y = 0.6;
   }
 }

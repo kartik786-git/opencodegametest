@@ -50,6 +50,7 @@ class Game {
     this.akFireHeld = false;
     this.akFireTimer = 0;
     this.spawnedPickups = [];
+    this.walkTime = 0;
 
     this.init();
   }
@@ -119,13 +120,14 @@ class Game {
     const group = new THREE.Group();
     const body = makePlayerBody();
     group.add(body);
-    group.position.set(0, 0, 0);
+    group.userData = body.userData;
+    group.position.set(0, 0.3, 0);
     this.scene.add(group);
     this.player.mesh = group;
     this.mesh = group;
 
     const pivot = new THREE.Group();
-    pivot.position.set(0, 0.6, 0);
+    pivot.position.set(0.3, 1.0, 0);
     group.add(pivot);
     this.player.weaponPivot = pivot;
 
@@ -234,7 +236,7 @@ class Game {
   swingSword() {
     if (this.gameOver) return;
     this.audio.ensureResumed();
-    this.weapons.startSwing();
+    this.weapons.startTenjiroFlux();
   }
 
   throwKnife() {
@@ -247,15 +249,11 @@ class Game {
   fireAK47() {
     if (this.gameOver) return;
     this.akFireHeld = true;
+    const aimDir = this.getAimDirection();
     const target = this.getAutoAimTarget(30);
-    const result = this.weapons.fireAK47(target ? target.mesh.position : null);
+    const result = this.weapons.fireAK47(target ? target.mesh.position : null, aimDir);
     if (result) {
-      const coverResult = this.environment.checkBulletCollision(result.origin, result.hit);
-      if (coverResult.hit) {
-        this.effects.spawnDust(coverResult.point, 3);
-        return;
-      }
-
+      let hitEnemy = false;
       for (const e of this.enemies.enemies) {
         if (e.dead) continue;
         const dist = e.mesh.position.distanceTo(result.origin);
@@ -264,28 +262,45 @@ class Game {
           .copy(e.mesh.position)
           .sub(result.origin)
           .normalize();
-        const gunDir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.mesh.quaternion);
-        const angle = dirToEnemy.angleTo(gunDir);
+        const angle = dirToEnemy.angleTo(aimDir);
 
-        if (angle < 0.4) {
+        if (angle < 0.6) {
           e.takeDamage(result.damage);
           this.effects.spawnBlood(e.mesh.position, 3);
+          this.effects.spawnBulletImpact(result.hit, aimDir);
           this.effects.shake(0.06, 0.1);
           this.audio.playHitMarker();
           if (e.dead) {
             this.killEnemy(e);
           }
+          hitEnemy = true;
           break;
         }
       }
+
+      if (!hitEnemy) {
+        const coverResult = this.environment.checkBulletCollision(result.origin, result.hit);
+        if (coverResult.hit) {
+          this.effects.spawnDust(coverResult.point, 3);
+          this.effects.spawnImpactSpark(coverResult.point);
+        }
+      }
     }
+  }
+
+  getAimDirection() {
+    return new THREE.Vector3(
+      Math.sin(this.cameraTheta),
+      -Math.sin(this.cameraPhi) * 0.4,
+      Math.cos(this.cameraTheta)
+    ).normalize();
   }
 
   getAutoAimTarget(range) {
     let nearest = null;
     let nearDist = range || 30;
     const origin = this.player.mesh.position.clone();
-    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.mesh.quaternion);
+    const forward = this.getAimDirection();
 
     for (const e of this.enemies.enemies) {
       if (e.dead) continue;
@@ -294,7 +309,7 @@ class Game {
       if (dist > nearDist) continue;
       toEnemy.normalize();
       const angle = forward.angleTo(toEnemy);
-      if (angle < 1.2) {
+      if (angle < 1.0) {
         if (dist < nearDist) {
           nearDist = dist;
           nearest = e;
@@ -310,6 +325,8 @@ class Game {
     this.enemies.enemiesRemaining--;
     this.effects.shake(0.15, 0.25);
     this.effects.triggerHitStop(0.08);
+    this.effects.spawnEnemyDeathParticles(enemy.mesh.position);
+    this.effects.spawnSmokePuff(enemy.mesh.position, 8);
   }
 
   dodgeRoll() {
@@ -351,9 +368,11 @@ class Game {
 
   showWaveAnnounce(wave) {
     const el = document.getElementById('wave-announce');
-    el.textContent = `WAVE ${wave}`;
+    const count = this.enemies.enemiesPerWave;
+    el.innerHTML = `WAVE ${wave}<span class="wave-sub">${count} enemies incoming</span>`;
     el.classList.add('show');
-    setTimeout(() => el.classList.remove('show'), 2000);
+    this.audio.playHorn();
+    setTimeout(() => el.classList.remove('show'), 2500);
   }
 
   endGame() {
@@ -396,6 +415,19 @@ class Game {
 
     this.weapons.update(dt, this.enemies.enemies);
 
+    const tfx = this.weapons.tfx;
+    const GROUND_Y = 0.3;
+
+    if (tfx.active && tfx.phase >= 5) {
+      this.player.mesh.position.y = GROUND_Y + tfx.jumpHeight;
+      this.invulnerable = true;
+      return;
+    }
+
+    if (tfx.jumpHeight > 0 && !tfx.active) {
+      this.player.mesh.position.y = GROUND_Y;
+    }
+
     if (this.akFireHeld) {
       this.akFireTimer -= dt;
       if (this.akFireTimer <= 0) {
@@ -426,14 +458,18 @@ class Game {
     this.invulnTimer = Math.max(0, this.invulnTimer - dt);
     if (this.invulnTimer <= 0) this.invulnerable = false;
 
-    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.player.mesh.quaternion);
-    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.player.mesh.quaternion);
+    const camDir = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
+    camDir.y = 0;
+    camDir.normalize();
+    const camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
+    camRight.y = 0;
+    camRight.normalize();
 
     const moveDir = new THREE.Vector3(0, 0, 0);
-    if (this.keys['w']) moveDir.add(forward);
-    if (this.keys['s']) moveDir.sub(forward);
-    if (this.keys['a']) moveDir.sub(right);
-    if (this.keys['d']) moveDir.add(right);
+    if (this.keys['w']) moveDir.add(camDir);
+    if (this.keys['s']) moveDir.sub(camDir);
+    if (this.keys['a']) moveDir.sub(camRight);
+    if (this.keys['d']) moveDir.add(camRight);
 
     if (moveDir.length() > 0) {
       moveDir.normalize();
@@ -447,7 +483,45 @@ class Game {
       this.player.mesh.rotation.y += diff * 10 * dt;
     }
 
-    this.player.mesh.position.y = 0;
+    this.player.isMoving = moveDir.length() > 0.01;
+
+    this.animatePlayer(dt);
+
+    if (this.player.mesh.position.y > GROUND_Y) {
+      this.player.mesh.position.y = Math.max(GROUND_Y, this.player.mesh.position.y - 20 * dt);
+    } else {
+      this.player.mesh.position.y = GROUND_Y;
+    }
+  }
+
+  animatePlayer(dt) {
+    const ud = this.player.mesh.userData;
+    if (!ud) return;
+    const walkPhase = (this.walkTime || 0);
+
+    if (this.player.isMoving) {
+      this.walkTime += dt * 10;
+    } else {
+      this.walkTime = 0;
+      this.idleLerp = 0;
+    }
+
+    const t = this.player.isMoving ? 1 : Math.max(0, (this.idleLerp || 0) - dt * 8);
+    this.idleLerp = t;
+
+    const swing = this.player.isMoving ? Math.sin(walkPhase) * 0.6 : Math.sin(Date.now() * 0.002) * 0.03;
+    const elbow = this.player.isMoving ? Math.abs(Math.sin(walkPhase)) * 0.4 : 0;
+    const knee = this.player.isMoving ? Math.abs(Math.cos(walkPhase)) * 0.5 : 0;
+
+    if (ud.leftArm) ud.leftArm.rotation.x = swing;
+    if (ud.leftElbow) ud.leftElbow.rotation.x = -elbow;
+    if (ud.rightArm) ud.rightArm.rotation.x = -swing;
+    if (ud.rightElbow) ud.rightElbow.rotation.x = elbow;
+
+    if (ud.leftLeg) ud.leftLeg.rotation.x = -swing;
+    if (ud.leftKnee) ud.leftKnee.rotation.x = knee;
+    if (ud.rightLeg) ud.rightLeg.rotation.x = swing;
+    if (ud.rightKnee) ud.rightKnee.rotation.x = -knee;
   }
 
   updateCamera(dt) {

@@ -33,18 +33,19 @@ export class AudioSystem {
 
   _env(gain, dur, type) {
     const now = this.ctx.currentTime;
+    const g = gain.gain;
     if (type === 'pistol') {
-      gain.setValueAtTime(0, now);
-      gain.linearRampToValueAtTime(1, now + 0.005);
-      gain.exponentialRampToValueAtTime(0.001, now + dur);
+      g.setValueAtTime(0, now);
+      g.linearRampToValueAtTime(1, now + 0.005);
+      g.exponentialRampToValueAtTime(0.001, now + dur);
     } else if (type === 'hit') {
-      gain.setValueAtTime(0, now);
-      gain.linearRampToValueAtTime(1, now + 0.002);
-      gain.exponentialRampToValueAtTime(0.001, now + dur);
+      g.setValueAtTime(0, now);
+      g.linearRampToValueAtTime(1, now + 0.002);
+      g.exponentialRampToValueAtTime(0.001, now + dur);
     } else {
-      gain.setValueAtTime(0, now);
-      gain.linearRampToValueAtTime(1, now + 0.01);
-      gain.exponentialRampToValueAtTime(0.001, now + dur);
+      g.setValueAtTime(0, now);
+      g.linearRampToValueAtTime(1, now + 0.01);
+      g.exponentialRampToValueAtTime(0.001, now + dur);
     }
   }
 
@@ -284,6 +285,30 @@ export class AudioSystem {
     g.connect(this.masterGain);
     src.start();
     src.stop(c.currentTime + 0.15);
+  }
+
+  playHorn() {
+    if (!this.initialized) return;
+    this.ensureResumed();
+    const c = this.ctx;
+    const now = c.currentTime;
+    [110, 165, 220].forEach((freq, i) => {
+      const osc = c.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + i * 0.1);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, now + i * 0.1);
+      g.gain.linearRampToValueAtTime(0.15, now + i * 0.1 + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.6);
+      const lp = c.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 400;
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(this.masterGain);
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.6);
+    });
   }
 
   startAmbiance() {
